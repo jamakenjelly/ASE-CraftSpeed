@@ -1,0 +1,77 @@
+{
+    "CraftSpeed": {
+        "Enabled": true,
+        "Multiplier": 2.0,
+        "StructureMultipliers": [
+            {
+                "Match": "industrialforge",
+                "Multiplier": 3.0
+            },
+            {
+                "Match": "industrialcookingpot",
+                "Multiplier": 3.0
+            },
+            {
+                "Match": "industrialgrinder",
+                "Multiplier": 3.0
+            },
+            {
+                "Match": "forge",
+                "Multiplier": 2.0
+            },
+            {
+                "Match": "cookingpot",
+                "Multiplier": 2.0
+            },
+            {
+                "Match": "grill",
+                "Multiplier": 3.0
+            },
+            {
+                "Match": "mortarandpestle",
+                "Multiplier": 2.0
+            },
+            {
+                "Match": "beerbarrel",
+                "Multiplier": 3.0
+            },
+            {
+                "Match": "anvilbench",
+                "Multiplier": 2.0
+            },
+            {
+                "Match": "chembench",
+                "Multiplier": 1.0
+            },
+            {
+                "Match": "fabricator",
+                "Multiplier": 2.0
+            },
+            {
+                "Match": "tekreplicator",
+                "Multiplier": 1.0
+            },
+            {
+                "Match": "cityterminal",
+                "Multiplier": 30.0
+            },
+            {
+                "Match": "transmitter",
+                "Multiplier": 30.0
+            },
+            {
+                "Match": "missionterminal",
+                "Multiplier": 30.0
+            },
+            {
+                "Match": "missiondispatcher",
+                "Multiplier": 30.0
+            },
+            {
+                "Match": "powernode",
+                "Multiplier": 30.0
+            }
+        ],
+        "DebugLogging": false
+    }
+}

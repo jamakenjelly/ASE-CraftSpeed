@@ -1,0 +1,6 @@
+{
+  "FullName": "CraftSpeed",
+  "Description": "Speeds up crafting in structures - forges, fabricators, chem benches, replicators, terminals - by hooking UPrimalInventoryComponent.GetCraftingSpeed. Global multiplier with optional per-structure overrides. Player and dino crafting untouched.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}

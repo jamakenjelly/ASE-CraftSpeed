@@ -1,0 +1,77 @@
+// CraftSpeed - reference copy of config.json with comments.
+//
+// The plugin reads config.json, NOT this file. This exists to explain the
+// settings. Keep the two in step by hand.
+//
+// Apply changes without a restart:   craftspeed.reload
+{
+    "CraftSpeed": {
+        // Master switch. False = the plugin does nothing.
+        "Enabled": true,
+
+        // Applied to any crafting structure with no specific override below.
+        // 1.0 = vanilla, 2.0 = twice as fast.
+        "Multiplier": 2.0,
+
+        // Per-structure overrides.
+        //
+        // AN ARRAY, NOT AN OBJECT, DELIBERATELY. nlohmann stores JSON objects
+        // in a std::map, which sorts keys alphabetically and destroys the
+        // order written. As an object, "forge" would be tested before
+        // "industrialforge" and the industrial entry could never fire. The
+        // array preserves order, so FIRST MATCH WINS actually works.
+        //
+        // Put the MORE SPECIFIC fragment first - "industrialforge" above
+        // "forge", "industrialcookingpot" above "cookingpot".
+        //
+        // Match is a lowercase substring of the structure's class name, so
+        // the Aquatica variants come free: "forge" also catches
+        // ForgeAquatic and IndustrialForgeAquatic.
+        "StructureMultipliers": [
+            { "Match": "industrialforge",      "Multiplier": 3.0 },
+            { "Match": "industrialcookingpot", "Multiplier": 3.0 },
+            { "Match": "industrialgrinder",    "Multiplier": 3.0 },
+            { "Match": "forge",                "Multiplier": 2.0 },
+            { "Match": "cookingpot",           "Multiplier": 2.0 },
+            { "Match": "grill",                "Multiplier": 3.0 },
+            { "Match": "mortarandpestle",      "Multiplier": 2.0 },
+            { "Match": "beerbarrel",           "Multiplier": 3.0 },
+            { "Match": "anvilbench",           "Multiplier": 2.0 },   // Smithy
+            { "Match": "chembench",            "Multiplier": 1.0 },   // Chemistry Bench
+            { "Match": "fabricator",           "Multiplier": 2.0 },
+            { "Match": "tekreplicator",        "Multiplier": 1.0 },
+            { "Match": "cityterminal",         "Multiplier": 30.0 },  // Extinction
+            { "Match": "powernode",            "Multiplier": 30.0 }
+
+            // Other fragments that resolve to real classes if you want them:
+            //   "tributeterminal"    all three obelisks + Tek Cave
+            //   "tekcave"            Tek Cave terminal on its own - put it
+            //                        ABOVE tributeterminal or it never fires
+            //   "missiondispatcher"  Genesis mission terminals. The real class
+            //                        is MissionDispatcher_*, NOT
+            //                        MissionTerminal - that name matches
+            //                        nothing (verified in NoBuildNearLandmarks)
+        ],
+
+        // Logs each structure's real class and the multiplier applied, once
+        // per class. Turn on when adding a fragment to confirm it matches
+        // something real, then turn off - it is noisy on a busy server.
+        "DebugLogging": false
+    }
+}
+
+// SCOPE
+//   Only inventories owned by a STRUCTURE are affected. Player and dino
+//   crafting is untouched, so the Crafting Speed stat keeps its meaning.
+//
+// HOW IT WORKS
+//   One hook on UPrimalInventoryComponent::GetCraftingSpeed(), which every
+//   crafting container asks for its rate. The resolved multiplier is cached
+//   per class pointer, so the class-name matching happens once per structure
+//   type ever - it runs on a hot path and must not do string work each time.
+//
+// NOT ALL FRAGMENTS ARE VERIFIED
+//   "powernode" and "obelisk" may match nothing: a Charge Node charges rather
+//   than crafts, and an obelisk's crafting lives in its TributeTerminal. If a
+//   fragment never appears in the debug log, it is inert - harmless, but the
+//   number does nothing.
